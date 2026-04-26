@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api import api_router
 from app.config import get_settings
 from app.dependencies import decode_token
+from app.reqtrace import ReqTraceMiddleware
 from app.websocket.kitchen import kitchen_ws_manager
 
 logger = logging.getLogger(__name__)
@@ -35,6 +36,9 @@ app = FastAPI(
     redoc_url="/redoc" if settings.debug else None,
     lifespan=lifespan,
 )
+
+# reqtrace: per-request tracing + N+1 detection
+app.add_middleware(ReqTraceMiddleware)
 
 # M-01: CORS — explicit methods and headers instead of wildcards
 app.add_middleware(
