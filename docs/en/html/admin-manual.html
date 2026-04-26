@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>royal-steakhouse — Admin Manual</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #0d1117; color: #c9d1d9; line-height: 1.6; display: flex; }
+    nav { width: 240px; min-height: 100vh; background: #161b22; padding: 1.5rem 1rem; position: sticky; top: 0; height: 100vh; overflow-y: auto; flex-shrink: 0; }
+    nav h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #8b949e; margin-bottom: 1rem; }
+    nav a { display: block; color: #58a6ff; text-decoration: none; padding: 0.25rem 0; font-size: 0.9rem; }
+    nav a:hover { color: #79c0ff; }
+    main { flex: 1; padding: 2rem 3rem; max-width: 900px; }
+    h1 { font-size: 2rem; color: #f0f6fc; border-bottom: 1px solid #30363d; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+    h2 { font-size: 1.4rem; color: #f0f6fc; margin: 2rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; color: #e6edf3; margin: 1.5rem 0 0.5rem; }
+    p, li { color: #c9d1d9; }
+    ul, ol { padding-left: 1.5rem; margin: 0.75rem 0; }
+    code { background: #161b22; border: 1px solid #30363d; border-radius: 4px; padding: 0.1em 0.4em; font-size: 0.88em; color: #79c0ff; }
+    pre { background: #161b22; border: 1px solid #30363d; border-radius: 6px; padding: 1rem; overflow-x: auto; margin: 1rem 0; }
+    pre code { background: none; border: none; padding: 0; color: #e6edf3; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #30363d; padding: 0.5rem 0.75rem; text-align: left; }
+    th { background: #161b22; color: #f0f6fc; }
+    .badge { display: inline-block; padding: 0.15em 0.5em; border-radius: 4px; font-size: 0.8em; font-weight: 600; }
+    .badge-admin { background: #b91c1c; color: #fff; }
+    .warning { background: #2d1b00; border-left: 4px solid #f0883e; padding: 0.75rem 1rem; border-radius: 0 4px 4px 0; margin: 1rem 0; }
+    .screenshot { border: 1px solid #30363d; border-radius: 8px; width: 100%; max-width: 720px; display: block; margin: 1rem auto; background: #161b22; }
+    figure { margin: 1.5rem 0; text-align: center; }
+    figcaption { font-size: 0.85rem; color: #8b949e; margin-top: 0.5rem; }
+    @media print { nav { display: none; } main { padding: 1rem; } }
+  </style>
+</head>
+<body>
+<nav>
+  <h2>Contents</h2>
+  <a href="#overview">Overview</a>
+  <a href="#roles">Admin Roles</a>
+  <a href="#access">Access Control</a>
+  <a href="#user-management">User Management</a>
+  <a href="#system-settings">System Settings</a>
+  <a href="#monitoring">Monitoring</a>
+  <a href="#data-management">Data Management</a>
+  <a href="#security">Security</a>
+  <a href="#troubleshooting">Troubleshooting</a>
+  <a href="#id">Bahasa Indonesia</a>
+</nav>
+<main>
+  <h1>royal-steakhouse — Admin Manual <span class="badge badge-admin">ADMIN</span></h1>
+  <p><strong>Version:</strong> 1.0.0 &nbsp;|&nbsp; <strong>Last updated:</strong> 2026-04-26</p>
+
+  <h2 id="overview">1. Overview</h2>
+  <p>A python-based web application with REST API and Next.js frontend.</p>
+  <p>This manual is for system administrators responsible for managing users, settings, monitoring, and data integrity.</p>
+
+  
+
+  <h2 id="roles">2. Admin Roles</h2>
+  <table>
+    <tr><th>Role</th><th>Permissions</th><th>Scope</th></tr>
+    <tr><td>Super Admin</td><td>Full access</td><td>All tenants / global</td></tr>
+    <tr><td>Tenant Admin</td><td>User + settings management</td><td>Single tenant</td></tr>
+    <tr><td>Support Admin</td><td>Read-only + impersonation</td><td>Assigned tenants</td></tr>
+  </table>
+
+  <h2 id="access">3. Access Control</h2>
+  <p>Admin panel is accessible at <code>/admin</code>. Requires <code>role=admin</code> or higher in the JWT claim.</p>
+  <div class="warning"><strong>Warning:</strong> Never share admin credentials. Use separate service accounts per operator.</div>
+
+  <h2 id="user-management">4. User Management</h2>
+  <h3>4.1 Create User</h3>
+  <ol>
+    <li>Navigate to <code>Admin &rarr; Users &rarr; New User</code></li>
+    <li>Fill required fields: Name, Email, Role</li>
+    <li>System sends invitation email automatically</li>
+  </ol>
+  <h3>4.2 Suspend / Reactivate</h3>
+  <ol>
+    <li>Find user in the user list</li>
+    <li>Click <code>Actions &rarr; Suspend</code> or <code>Reactivate</code></li>
+    <li>All active sessions are invalidated immediately on suspend</li>
+  </ol>
+
+  
+  <figure>
+    <img src="../../../screenshots/admin-desktop.png" alt="Admin dashboard" class="screenshot" loading="lazy" />
+    <figcaption>Admin dashboard — user management panel</figcaption>
+  </figure>
+  
+
+  <h2 id="system-settings">5. System Settings</h2>
+  <table>
+    <tr><th>Setting</th><th>Default</th><th>Description</th></tr>
+    <tr><td>session_timeout_minutes</td><td>60</td><td>Idle session expiry</td></tr>
+    <tr><td>max_upload_mb</td><td>10</td><td>Max file upload size</td></tr>
+    <tr><td>email_notifications</td><td>true</td><td>Send transactional emails</td></tr>
+  </table>
+
+  <h2 id="monitoring">6. Monitoring</h2>
+  <p>Health endpoint: <code>GET /health</code> — returns HTTP 200 + JSON status.</p>
+  <p>Metrics: <code>GET /metrics</code> — Prometheus format. Grafana dashboard at <code>monitoring/grafana-dashboard.json</code>.</p>
+
+  
+
+  <h2 id="data-management">7. Data Management</h2>
+  <h3>7.1 Backup</h3>
+  <pre><code>bash scripts/backup.sh</code></pre>
+  <h3>7.2 Restore</h3>
+  <pre><code>bash scripts/restore.sh /path/to/backup.sql.gz</code></pre>
+
+  <h2 id="security">8. Security</h2>
+  <ul>
+    <li>Rotate secrets every 90 days via <code>Admin &rarr; Security &rarr; Rotate Keys</code></li>
+    <li>Audit log available at <code>Admin &rarr; Audit Log</code></li>
+    <li>Failed login attempts are rate-limited at 5 per minute per IP</li>
+    <li>All admin actions are recorded in the audit log with timestamp and actor</li>
+  </ul>
+
+  <h2 id="troubleshooting">9. Troubleshooting</h2>
+  <table>
+    <tr><th>Symptom</th><th>Likely Cause</th><th>Resolution</th></tr>
+    <tr><td>500 on /admin</td><td>DB unreachable</td><td>Check <code>docker compose ps</code></td></tr>
+    <tr><td>User can't login</td><td>Account suspended / wrong role</td><td>Check user status in admin panel</td></tr>
+    <tr><td>Emails not sent</td><td>SMTP misconfigured</td><td>Verify <code>SMTP_*</code> env vars</td></tr>
+  </table>
+
+  <hr style="border-color:#30363d; margin: 3rem 0 2rem;">
+
+  <h2 id="id">Panduan Administrator — Bahasa Indonesia</h2>
+  <p>Manual ini ditujukan untuk administrator sistem yang bertanggung jawab mengelola pengguna, pengaturan, pemantauan, dan integritas data pada <strong>royal-steakhouse</strong>.</p>
+  <p>Untuk mengakses panel admin, buka <code>/admin</code> menggunakan akun dengan peran <code>admin</code> atau lebih tinggi. Semua tindakan admin dicatat dalam log audit secara otomatis.</p>
+</main>
+</body>
+</html>

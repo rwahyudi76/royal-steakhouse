@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>L'ÉCHELLE - Table Reservation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600&amp;family=Noto+Serif:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#342800",
+                        "on-primary-container": "#7b7979",
+                        "surface-container-lowest": "#0c0f0f",
+                        "inverse-on-surface": "#2f3131",
+                        "tertiary-fixed": "#e5e2e1",
+                        "primary-fixed": "#e5e2e1",
+                        "tertiary-container": "#0a0a0a",
+                        "primary-container": "#0a0a0a",
+                        "secondary": "#e9c349",
+                        "on-tertiary-container": "#7a7979",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "outline-variant": "#444748",
+                        "surface-bright": "#38393a",
+                        "inverse-surface": "#e2e2e2",
+                        "secondary-container": "#af8d11",
+                        "on-tertiary": "#313030",
+                        "error": "#ffb4ab",
+                        "on-surface": "#e2e2e2",
+                        "surface-container": "#1e2020",
+                        "surface-container-highest": "#333535",
+                        "surface-tint": "#c9c6c5",
+                        "outline": "#8e9192",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "on-secondary-fixed-variant": "#574500",
+                        "surface-dim": "#121414",
+                        "surface-container-low": "#1a1c1c",
+                        "primary-fixed-dim": "#c9c6c5",
+                        "secondary-fixed": "#ffe088",
+                        "on-primary": "#313030",
+                        "background": "#121414",
+                        "on-secondary": "#3c2f00",
+                        "surface-container-high": "#282a2b",
+                        "on-error": "#690005",
+                        "tertiary": "#c8c6c5",
+                        "error-container": "#93000a",
+                        "on-primary-fixed-variant": "#474646",
+                        "secondary-fixed-dim": "#e9c349",
+                        "on-secondary-fixed": "#241a00",
+                        "surface-variant": "#333535",
+                        "on-error-container": "#ffdad6",
+                        "inverse-primary": "#5f5e5e",
+                        "on-surface-variant": "#c4c7c7",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "surface": "#121414",
+                        "on-background": "#e2e2e2",
+                        "primary": "#c9c6c5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "section-padding": "120px",
+                        "margin-mobile": "16px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "h3": ["Noto Serif"],
+                        "body-lg": ["Epilogue"],
+                        "body-md": ["Epilogue"],
+                        "label-caps": ["Epilogue"],
+                        "h1": ["Noto Serif"],
+                        "h2": ["Noto Serif"]
+                    },
+                    "fontSize": {
+                        "h3": ["2rem", { "lineHeight": "1.3", "letterSpacing": "0", "fontWeight": "500" }],
+                        "body-lg": ["1.125rem", { "lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400" }],
+                        "body-md": ["1rem", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "label-caps": ["0.75rem", { "lineHeight": "1", "letterSpacing": "0.15em", "fontWeight": "600" }],
+                        "h1": ["4.5rem", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "h2": ["3rem", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #0A0A0A; color: #e2e2e2; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- Navigation suppressed for transactional focus, minimal brand header present -->
+<header class="fixed top-0 w-full z-50 border-b border-white/5 bg-[#0A0A0A]/90 backdrop-blur-xl">
+<div class="flex justify-between items-center max-w-[1440px] mx-auto px-12 py-6">
+<div class="font-serif text-2xl font-light tracking-[0.2em] text-[#D4AF37]">L'ÉCHELLE</div>
+<a class="text-white/70 hover:text-white transition-colors flex items-center gap-2" href="#">
+<span class="font-label-caps text-label-caps uppercase">Cancel</span>
+<span class="material-symbols-outlined text-xl">close</span>
+</a>
+</div>
+</header>
+<main class="flex-grow pt-32 pb-section-padding px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+<div class="mb-16 text-center max-w-2xl mx-auto">
+<h1 class="font-h2 text-h2 text-on-background mb-4">Reserve Your Experience</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Select a date, time, and preferred seating area to secure your reservation at L'Échelle.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Calendar & Time -->
+<div class="lg:col-span-5 flex flex-col gap-8">
+<!-- Calendar Card -->
+<div class="bg-surface-container-low border border-white/5 p-8 flex flex-col gap-6">
+<div class="flex justify-between items-center border-b border-white/10 pb-4">
+<h2 class="font-h3 text-h3 text-on-surface">October 2024</h2>
+<div class="flex gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary transition-colors">chevron_left</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary transition-colors">chevron_right</span>
+</div>
+</div>
+<div class="grid grid-cols-7 gap-2 text-center font-label-caps text-label-caps text-on-surface-variant mb-2">
+<div>SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div>
+</div>
+<div class="grid grid-cols-7 gap-2 text-center font-body-md text-body-md">
+<div class="text-on-surface-variant/30 py-2">29</div>
+<div class="text-on-surface-variant/30 py-2">30</div>
+<div class="py-2 hover:text-secondary cursor-pointer transition-colors">1</div>
+<div class="py-2 hover:text-secondary cursor-pointer transition-colors">2</div>
+<div class="py-2 hover:text-secondary cursor-pointer transition-colors">3</div>
+<div class="py-2 hover:text-secondary cursor-pointer transition-colors">4</div>
+<div class="py-2 hover:text-secondary cursor-pointer transition-colors">5</div>
+<div class="py-2 hover:text-secondary cursor-pointer transition-colors">6</div>
+<div class="py-2 hover:text-secondary cursor-pointer transition-colors">7</div>
+<div class="py-2 hover:text-secondary cursor-pointer transition-colors">8</div>
+<div class="py-2 hover:text-secondary cursor-pointer transition-colors">9</div>
+<div class="py-2 hover:text-secondary cursor-pointer transition-colors">10</div>
+<div class="py-2 hover:text-secondary cursor-pointer transition-colors">11</div>
+<div class="py-2 hover:text-secondary cursor-pointer transition-colors">12</div>
+<div class="py-2 hover:text-secondary cursor-pointer transition-colors">13</div>
+<div class="py-2 hover:text-secondary cursor-pointer transition-colors">14</div>
+<div class="bg-secondary/10 text-secondary border border-secondary py-2 cursor-default">15</div>
+<div class="py-2 hover:text-secondary cursor-pointer transition-colors">16</div>
+<div class="py-2 hover:text-secondary cursor-pointer transition-colors">17</div>
+<div class="py-2 hover:text-secondary cursor-pointer transition-colors">18</div>
+<div class="py-2 hover:text-secondary cursor-pointer transition-colors">19</div>
+<div class="py-2 hover:text-secondary cursor-pointer transition-colors">20</div>
+<div class="py-2 hover:text-secondary cursor-pointer transition-colors">21</div>
+<div class="py-2 hover:text-secondary cursor-pointer transition-colors">22</div>
+<div class="py-2 hover:text-secondary cursor-pointer transition-colors">23</div>
+<div class="py-2 hover:text-secondary cursor-pointer transition-colors">24</div>
+<div class="py-2 hover:text-secondary cursor-pointer transition-colors">25</div>
+<div class="py-2 hover:text-secondary cursor-pointer transition-colors">26</div>
+</div>
+</div>
+<!-- Time & Guests -->
+<div class="bg-surface-container-low border border-white/5 p-8 flex flex-col gap-8">
+<div>
+<label class="font-label-caps text-label-caps text-on-surface-variant block mb-4">GUESTS</label>
+<div class="flex gap-4">
+<button class="w-12 h-12 border border-white/10 hover:border-secondary flex items-center justify-center text-on-surface transition-colors">1</button>
+<button class="w-12 h-12 border border-secondary bg-secondary/10 text-secondary flex items-center justify-center transition-colors">2</button>
+<button class="w-12 h-12 border border-white/10 hover:border-secondary flex items-center justify-center text-on-surface transition-colors">3</button>
+<button class="w-12 h-12 border border-white/10 hover:border-secondary flex items-center justify-center text-on-surface transition-colors">4</button>
+<button class="w-12 h-12 border border-white/10 hover:border-secondary flex items-center justify-center text-on-surface transition-colors">5+</button>
+</div>
+</div>
+<div>
+<label class="font-label-caps text-label-caps text-on-surface-variant block mb-4">TIME</label>
+<div class="grid grid-cols-3 gap-4">
+<button class="border border-white/10 py-3 text-center hover:border-secondary hover:text-secondary transition-colors text-on-surface-variant">18:00</button>
+<button class="border border-white/10 py-3 text-center hover:border-secondary hover:text-secondary transition-colors text-on-surface-variant">18:30</button>
+<button class="border border-secondary bg-secondary/10 py-3 text-center text-secondary transition-colors">19:00</button>
+<button class="border border-white/10 py-3 text-center hover:border-secondary hover:text-secondary transition-colors text-on-surface-variant">19:30</button>
+<button class="border border-white/10 py-3 text-center hover:border-secondary hover:text-secondary transition-colors text-on-surface-variant">20:00</button>
+<button class="border border-white/10 py-3 text-center hover:border-secondary hover:text-secondary transition-colors text-on-surface-variant">20:30</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Table Map & Details -->
+<div class="lg:col-span-7 flex flex-col gap-8">
+<!-- Visual Map Area -->
+<div class="bg-surface-container-low border border-white/5 p-8 relative min-h-[400px] flex items-center justify-center overflow-hidden">
+<img alt="Dimly lit upscale restaurant interior with dark leather booths and warm accent lighting" class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-luminosity" data-alt="Dimly lit upscale restaurant interior with dark leather booths, dark wood tables, and warm ambient spotlighting creating a moody noir atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNFr3h4JYcYsDGsc7EV8hGJvqOVBQC1371xloDifrTeFaiE4K8mcjriQEvA1noAIzR8Si6ITt3AQB_D7bYuwKgTel1resxtlR1Af-0ydaIB8Db6cmPHH8zqaQCIgqYar24dpYYsOg3yRpBe5sS2YKX1xeb_6F-CTwKOgNkAPukWhLoVxs7ULPPAS9sJuHaE8WVGgDxpWnwUnqXu3SH83IzN-Cokzxcy2eofYDeeIHm8L7lK09iFM9bms2MS9zb8xpkkiBXr9VUXF4"/>
+<div class="relative z-10 w-full h-full border border-white/10 p-6 flex flex-col items-center justify-center">
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-8 tracking-widest">Select Area Preference</p>
+<div class="grid grid-cols-2 gap-6 w-full max-w-md">
+<button class="h-32 border border-secondary bg-secondary/5 flex flex-col items-center justify-center gap-2 hover:bg-secondary/10 transition-colors">
+<span class="material-symbols-outlined text-secondary text-3xl">restaurant</span>
+<span class="font-body-md text-secondary">Main Dining</span>
+</button>
+<button class="h-32 border border-white/10 flex flex-col items-center justify-center gap-2 hover:border-secondary/50 hover:text-secondary transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined text-2xl">local_bar</span>
+<span class="font-body-md">Lounge</span>
+</button>
+<button class="h-32 border border-white/10 flex flex-col items-center justify-center gap-2 hover:border-secondary/50 hover:text-secondary transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined text-2xl">outdoor_grill</span>
+<span class="font-body-md">Terrace</span>
+</button>
+<button class="h-32 border border-white/10 flex flex-col items-center justify-center gap-2 hover:border-secondary/50 hover:text-secondary transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined text-2xl">star</span>
+<span class="font-body-md">Chef's Counter</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Guest Details Form -->
+<div class="bg-surface-container-low border border-white/5 p-8">
+<h3 class="font-h3 text-h3 text-on-surface mb-8">Guest Details</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">First Name</label>
+<input class="bg-transparent border-0 border-b border-white/20 focus:ring-0 focus:border-secondary text-on-surface px-0 py-2 font-body-md placeholder-on-surface-variant/30" placeholder="Enter first name" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Last Name</label>
+<input class="bg-transparent border-0 border-b border-white/20 focus:ring-0 focus:border-secondary text-on-surface px-0 py-2 font-body-md placeholder-on-surface-variant/30" placeholder="Enter last name" type="text"/>
+</div>
+<div class="flex flex-col gap-2 md:col-span-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Email Address</label>
+<input class="bg-transparent border-0 border-b border-white/20 focus:ring-0 focus:border-secondary text-on-surface px-0 py-2 font-body-md placeholder-on-surface-variant/30" placeholder="Confirmation will be sent here" type="email"/>
+</div>
+<div class="flex flex-col gap-2 md:col-span-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Special Requests (Optional)</label>
+<input class="bg-transparent border-0 border-b border-white/20 focus:ring-0 focus:border-secondary text-on-surface px-0 py-2 font-body-md placeholder-on-surface-variant/30" placeholder="Allergies, occasions, etc." type="text"/>
+</div>
+</div>
+<div class="mt-12 flex justify-end">
+<button class="bg-[#D4AF37] text-[#0A0A0A] font-label-caps text-label-caps uppercase py-4 px-12 hover:bg-white transition-colors tracking-widest">
+                            Confirm Reservation
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full pt-32 pb-12 px-12 border-t border-white/5 bg-[#0A0A0A] mt-auto">
+<div class="max-w-7xl mx-auto flex flex-col items-center gap-12">
+<div class="font-serif text-3xl text-white">L'ÉCHELLE</div>
+<div class="flex gap-8">
+<a class="text-white/30 hover:text-white transition-colors font-sans text-[10px] tracking-widest uppercase" href="#">Privacy Policy</a>
+<a class="text-white/30 hover:text-white transition-colors font-sans text-[10px] tracking-widest uppercase" href="#">Terms of Service</a>
+<a class="text-white/30 hover:text-white transition-colors font-sans text-[10px] tracking-widest uppercase" href="#">Press Kit</a>
+<a class="text-white/30 hover:text-white transition-colors font-sans text-[10px] tracking-widest uppercase" href="#">Contact</a>
+</div>
+<div class="font-sans text-[10px] tracking-widest uppercase text-white/30">© 2024 L'ÉCHELLE GASTRONOMY. ALL RIGHTS RESERVED.</div>
+</div>
+</footer>
+</body></html>

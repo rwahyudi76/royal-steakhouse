@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0",
+  "project_dir": "/Users/rizkywahyudi/Private/personal portfolio/pug-feature-projects/royal-steakhouse",
+  "project_name": "royal-steakhouse",
+  "stack": "python",
+  "client_locale": "id",
+  "screenshots_needed": true,
+  "data": {
+    "routes": [
+      {
+        "method": "GET",
+        "path": "/item/{menu_item_id}",
+        "file": "backend/app/api/reviews.py"
+      },
+      {
+        "method": "GET",
+        "path": "/item/{menu_item_id}/summary",
+        "file": "backend/app/api/reviews.py"
+      },
+      {
+        "method": "GET",
+        "path": "/my",
+        "file": "backend/app/api/reviews.py"
+      }
+    ],
+    "schema_files": [
+      "backend/alembic/versions/001_initial.py",
+      "backend/app/models/__init__.py",
+      "backend/app/models/franchise.py",
+      "backend/app/models/menu.py",
+      "backend/app/models/order.py",
+      "backend/app/models/reservation.py",
+      "backend/app/models/review.py",
+      "backend/app/models/stock.py",
+      "backend/app/models/user.py",
+      "backend/app/models/voucher.py",
+      "backend/app/schemas/__init__.py",
+      "backend/app/schemas/menu.py",
+      "backend/app/schemas/order.py",
+      "backend/app/schemas/reservation.py",
+      "backend/app/schemas/review.py",
+      "backend/app/schemas/user.py",
+      "backend/app/schemas/voucher.py"
+    ],
+    "env_vars": [
+      {
+        "key": "DB_HOST",
+        "example_value": "[SEE docker-compose.yml]"
+      },
+      {
+        "key": "DB_NAME",
+        "example_value": "[SEE docker-compose.yml]"
+      },
+      {
+        "key": "DB_PASSWORD",
+        "example_value": "[SEE docker-compose.yml]"
+      },
+      {
+        "key": "DB_PORT",
+        "example_value": "[SEE docker-compose.yml]"
+      },
+      {
+        "key": "DB_USER",
+        "example_value": "[SEE docker-compose.yml]"
+      },
+      {
+        "key": "RABBITMQ_HOST",
+        "example_value": "[SEE docker-compose.yml]"
+      },
+      {
+        "key": "RABBITMQ_PORT",
+        "example_value": "[SEE docker-compose.yml]"
+      },
+      {
+        "key": "REDIS_HOST",
+        "example_value": "[SEE docker-compose.yml]"
+      },
+      {
+        "key": "REDIS_PORT",
+        "example_value": "[SEE docker-compose.yml]"
+      }
+    ],
+    "git_log": [
+      {
+        "sha": "c60bdf6",
+        "message": "chore: add mistake references to global enforcement scripts"
+      },
+      {
+        "sha": "aadcb8f",
+        "message": "feat: add preflight, post-agent, and dispatch enforcement scripts"
+      },
+      {
+        "sha": "7f9b356",
+        "message": "feat(masterings): add 7 new masterings from scraping gap analysis (37-43)"
+      }
+    ],
+    "services": [
+      "mysql",
+      "redis",
+      "rabbitmq",
+      "backend",
+      "mysql_data",
+      "redis_data",
+      "rabbitmq_data"
+    ]
+  },
+  "documents": [
+    {
+      "type": "readme",
+      "template": "readme.md.tmpl",
+      "output_path": "docs/README.md",
+      "bilingual": true,
+      "second_language": "id",
+      "status": "pending"
+    },
+    {
+      "type": "user-manual",
+      "template": "user-manual.html.tmpl",
+      "output_path": "docs/html/user-manual.html",
+      "bilingual": true,
+      "second_language": "id",
+      "status": "pending"
+    },
+    {
+      "type": "admin-manual",
+      "template": "admin-manual.html.tmpl",
+      "output_path": "docs/html/admin-manual.html",
+      "bilingual": true,
+      "second_language": "id",
+      "status": "pending"
+    },
+    {
+      "type": "developer-manual",
+      "template": "developer-manual.html.tmpl",
+      "output_path": "docs/html/developer-manual.html",
+      "bilingual": true,
+      "second_language": "id",
+      "status": "pending"
+    },
+    {
+      "type": "devops-manual",
+      "template": "devops-manual.html.tmpl",
+      "output_path": "docs/html/devops-manual.html",
+      "bilingual": true,
+      "second_language": "id",
+      "status": "pending"
+    },
+    {
+      "type": "api-docs",
+      "template": "api-docs.html.tmpl",
+      "output_path": "docs/html/api-docs.html",
+      "bilingual": true,
+      "second_language": "id",
+      "status": "pending"
+    },
+    {
+      "type": "architecture",
+      "template": "architecture.mmd.tmpl",
+      "output_path": "docs/diagrams/architecture.mmd",
+      "bilingual": true,
+      "second_language": "id",
+      "status": "pending"
+    },
+    {
+      "type": "user-journey",
+      "template": "user-journey.html.tmpl",
+      "output_path": "docs/html/user-journey.html",
+      "bilingual": true,
+      "second_language": "id",
+      "status": "pending"
+    },
+    {
+      "type": "changelog",
+      "template": "changelog.md.tmpl",
+      "output_path": "docs/CHANGELOG.md",
+      "bilingual": true,
+      "second_language": "id",
+      "status": "pending"
+    },
+    {
+      "type": "uat-checklist",
+      "template": "uat-checklist.md.tmpl",
+      "output_path": "docs/UAT-checklist.md",
+      "bilingual": true,
+      "second_language": "id",
+      "status": "pending"
+    },
+    {
+      "type": "sla",
+      "template": "sla.md.tmpl",
+      "output_path": "docs/SLA.md",
+      "bilingual": true,
+      "second_language": "id",
+      "status": "pending"
+    },
+    {
+      "type": "credential-handoff",
+      "template": "credential-handoff.md.tmpl",
+      "output_path": "docs/credential-handoff.md",
+      "bilingual": true,
+      "second_language": "id",
+      "status": "pending"
+    }
+  ],
+  "instructions": "For each entry in 'documents': load the template from 0DOCS/templates/<template>, fill {{PLACEHOLDERS}} using data above and project_name. Write the result to output_path (relative to project_dir). For HTML files: self-contained, dark theme (#0d1117 bg), sidebar TOC, print-friendly. For bilingual docs: EN section first, then client language. Mark status as 'generated' when done. credential-handoff.md must NOT contain plaintext secrets."
+}

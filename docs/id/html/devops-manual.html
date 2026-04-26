@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>royal-steakhouse — DevOps Manual</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#c9d1d9;--muted:#8b949e;--accent:#58a6ff;--Berhasil:#3fb950;--warn:#d29922;--danger:#f85149;--sidebar-w:260px; }
+    body { background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;display:flex;min-height:100vh; }
+    nav { width:var(--sidebar-w);min-height:100vh;background:var(--surface);border-right:1px solid var(--border);padding:1.5rem 1rem;position:sticky;top:0;overflow-y:auto;flex-shrink:0; }
+    nav h2 { font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:1rem; }
+    nav ul { list-style:Tidakne; }
+    nav ul li { margin-bottom:.25rem; }
+    nav ul li a { display:block;padding:.35rem .5rem;border-radius:6px;color:var(--text);text-decoration:Tidakne;font-size:.875rem; }
+    nav ul li a:hover { background:var(--border);color:var(--accent); }
+    main { flex:1;max-width:900px;padding:3rem 2rem; }
+    h1 { font-size:2rem;margin-bottom:.5rem; }
+    h2 { font-size:1.35rem;margin:2.5rem 0 .75rem;padding-bottom:.4rem;border-bottom:1px solid var(--border);color:var(--accent); }
+    h3 { font-size:1.05rem;margin:1.5rem 0 .5rem; }
+    p,li { line-height:1.7;margin-bottom:.75rem; }
+    ul,ol { padding-left:1.5rem;margin-bottom:1rem; }
+    code { background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:.15em .4em;font-size:.875em;font-family:'Courier New',moTidakspace; }
+    pre { background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem;overflow-x:auto;margin-bottom:1rem; }
+    pre code { border:Tidakne;background:Tidakne;padding:0; }
+    table { width:100%;border-collapse:collapse;margin-bottom:1.5rem;font-size:.9rem; }
+    th { background:var(--surface);text-align:left;padding:.6rem .8rem;border:1px solid var(--border);color:var(--muted);font-weight:600; }
+    td { padding:.6rem .8rem;border:1px solid var(--border); }
+    .callout { border-left:3px solid var(--danger);background:rgba(248,81,73,.08);padding:.75rem 1rem;border-radius:0 6px 6px 0;margin-bottom:1rem; }
+    .callout.info { border-color:var(--accent);background:rgba(88,166,255,.08); }
+    .callout.warn { border-color:var(--warn);background:rgba(210,153,34,.08); }
+    @media print { nav { display:Tidakne; } main { padding:1rem; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <h2>royal-steakhouse</h2>
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#environments">Environments</a></li>
+    <li><a href="#ci-cd">CI/CD Pipeline</a></li>
+    <li><a href="#docker">Docker</a></li>
+    <li><a href="#deploy">Deployment</a></li>
+    <li><a href="#monitoring">Monitoring</a></li>
+    <li><a href="#backup">Backup &amp; Restore</a></li>
+    <li><a href="#runbooks">Runbooks</a></li>
+    <li><a href="#sla">SLA</a></li>
+    <li><a href="#oncall">On-Call</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <h1 id="overview">royal-steakhouse — DevOps Manual</h1>
+  <p><em>Stack: PYTHON / FastAPI / Flask &nbsp;|&nbsp; Generated 2026-04-26</em></p>
+
+  <!-- Environments -->
+  <h2 id="environments">Environments</h2>
+  <table>
+    <tr><th>Environment</th><th>Branch</th><th>URL</th><th>Deploy trigger</th></tr>
+    <tr><td>Development</td><td><code>feature/*</code></td><td><code>http://localhost:3000</code></td><td>Manual (<code>make dev</code>)</td></tr>
+    <tr><td>Staging</td><td><code>develop</code></td><td><code>https://staging.royal-steakhouse.example.com</code></td><td>Auto on merge to develop</td></tr>
+    <tr><td>Production</td><td><code>main</code></td><td><code>https://royal-steakhouse.example.com</code></td><td>Manual approval in CI</td></tr>
+  </table>
+
+  <!-- CI/CD -->
+  <h2 id="ci-cd">CI/CD Pipeline</h2>
+  <p>Pipeline file: <code>.gitlab-ci.yml</code> (or <code>.github/workflows/ci.yml</code>)</p>
+  <pre><code>lint
+  └─ test (with coverage gate ≥80%)
+       └─ build
+            └─ docker-build → docker-push (tagged with $CI_COMMIT_SHA)
+                 └─ deploy-staging  (auto, develop branch)
+                      └─ deploy-prod  (manual, main branch, requires approval)
+</code></pre>
+
+  <h3>Wajib CI Variables (set in GitLab / GitHub Secrets)</h3>
+  <table>
+    <tr><th>Variable</th><th>Purpose</th></tr>
+    <tr><td><code>REGISTRY_URL</code></td><td>Docker registry URL</td></tr>
+    <tr><td><code>REGISTRY_USER</code></td><td>Registry userNama</td></tr>
+    <tr><td><code>REGISTRY_PASS</code></td><td>Registry password/token</td></tr>
+    <tr><td><code>SSH_PRIVATE_KEY</code></td><td>SSH key for deploy server</td></tr>
+    <tr><td><code>STAGING_HOST</code></td><td>Staging server IP/hostNama</td></tr>
+    <tr><td><code>PROD_HOST</code></td><td>Production server IP/hostNama</td></tr>
+    <tr><td><code>DATABASE_URL_STAGING</code></td><td>Staging DB connection string</td></tr>
+    <tr><td><code>DATABASE_URL_PROD</code></td><td>Production DB connection string</td></tr>
+  </table>
+
+  <!-- Docker -->
+  <h2 id="docker">Docker</h2>
+  <pre><code># Build image locally
+make docker-build
+
+# Run with compose
+docker compose up -d
+
+# View logs
+docker compose logs -f api
+
+# Rebuild after code changes
+docker compose up -d --build api
+</code></pre>
+
+  <div class="callout info">
+    All images use multi-stage builds. Runtime image runs as Tidakn-root user <code>app</code>.
+    Tidak secrets are baked into images — all config comes from environment variables.
+  </div>
+
+  <h3>Port Assignments</h3>
+  <table>
+    <tr><th>Service</th><th>Internal Port</th><th>Host Port</th></tr>
+    <tr><td>Backend API</td><td>4000</td><td>4000</td></tr>
+    <tr><td>Frontend</td><td>3000</td><td>3000</td></tr>
+    <tr><td>PostgreSQL</td><td>5432</td><td>5432</td></tr>
+    <tr><td>Redis</td><td>6379</td><td>6379</td></tr>
+  </table>
+
+  <!-- Deployment -->
+  <h2 id="deploy">Deployment Procedure</h2>
+  <h3>Staging (automatic)</h3>
+  <ol>
+    <li>Merge feature branch PR into <code>develop</code></li>
+    <li>CI pipeline triggers automatically</li>
+    <li>After docker-push, <code>deploy-staging</code> job SSHes into staging server</li>
+    <li>Runs: <code>docker compose pull &amp;&amp; docker compose up -d --Tidak-deps api &amp;&amp; docker compose exec api make migrate</code></li>
+    <li>Health check Konfirmasis <code>/health</code> Mengembalikan 200</li>
+  </ol>
+
+  <h3>Production (manual)</h3>
+  <ol>
+    <li>Merge <code>develop</code> into <code>main</code> via PR (requires peer review)</li>
+    <li>CI builds and pushes image tagged <code>:$CI_COMMIT_SHA</code></li>
+    <li>Manually trigger <code>deploy-prod</code> job in CI UI</li>
+    <li>CI SSHes into production server, runs same deploy script</li>
+    <li>Monitor Error rates for 15 minutes post-deploy</li>
+    <li>If Error rate spikes: run rollback procedure (see Runbooks)</li>
+  </ol>
+
+  <!-- Monitoring -->
+  <h2 id="monitoring">Monitoring</h2>
+  <table>
+    <tr><th>Tool</th><th>URL</th><th>Purpose</th></tr>
+    <tr><td>Prometheus</td><td><code>http://monitoring.example.com:9090</code></td><td>Metrics scraping</td></tr>
+    <tr><td>Grafana</td><td><code>http://monitoring.example.com:3001</code></td><td>Dashboards &amp; alerts</td></tr>
+  </table>
+
+  <h3>Key Alerts</h3>
+  <table>
+    <tr><th>Alert</th><th>Threshold</th><th>Window</th><th>Channel</th></tr>
+    <tr><td>Error rate</td><td>&gt;1% 5xx</td><td>5 min</td><td>Slack #alerts</td></tr>
+    <tr><td>P99 latency</td><td>&gt;2000 ms</td><td>5 min</td><td>Slack #alerts</td></tr>
+    <tr><td>CPU usage</td><td>&gt;80%</td><td>10 min</td><td>Slack #alerts</td></tr>
+    <tr><td>Disk usage</td><td>&gt;80%</td><td>10 min</td><td>Slack #alerts</td></tr>
+    <tr><td>DB connections</td><td>&gt;80% of max</td><td>5 min</td><td>Slack #alerts</td></tr>
+    <tr><td>App down</td><td>Health check fails 3×</td><td>1 min</td><td>PagerDuty</td></tr>
+  </table>
+
+  <!-- Backup -->
+  <h2 id="backup">Backup &amp; Restore</h2>
+  <pre><code># Manual backup
+bash scripts/backup.sh
+
+# Restore from Pencadangan file
+bash scripts/restore.sh /path/to/backup.sql.gz
+
+# Verify Pencadangan integrity
+bash scripts/restore.sh /path/to/backup.sql.gz --dry-run
+</code></pre>
+
+  <h3>Backup Policy</h3>
+  <ul>
+    <li>Automated daily backups via cron at 02:00 WIB</li>
+    <li>Retention: 7 daily, 4 weekly, 3 monthly</li>
+    <li>Stored in: <code>/backups/s3://devcraft-backups/</code></li>
+    <li>RTO (Recovery Time Objective): &lt;4 hours</li>
+    <li>RPO (Recovery Point Objective): &lt;24 hours</li>
+  </ul>
+
+  <!-- Runbooks -->
+  <h2 id="runbooks">Runbooks — Top 5 Failure Modes</h2>
+
+  <h3>1. Application Mengembalikan 5xx Errors</h3>
+  <ol>
+    <li>Check <code>docker compose logs -f api --tail=100</code> for stack trace</li>
+    <li>Check Grafana Error-rate panel — is it a specific endpoint?</li>
+    <li>If DB connection Errors: check <code>docker compose ps postgres</code> and DB connection pool metric</li>
+    <li>If OOM: scale vertical (more RAM) or reduce connection pool size</li>
+    <li>If code bug: roll back to previous image: <code>docker compose up -d --Tidak-deps api IMAGE=registry/royal-steakhouse:PREV_SHA</code></li>
+  </ol>
+
+  <h3>2. Database disk full</h3>
+  <ol>
+    <li>Alert fires at 80% disk usage</li>
+    <li>Identify large tables: <code>Pilih relNama, pg_size_pretty(pg_total_relation_size(relid)) FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;</code></li>
+    <li>Run <code>VACUUM ANALYZE;</code> on bloated tables</li>
+    <li>Archive or Hapus old log/audit records</li>
+    <li>If critical: expand disk volume on cloud provider</li>
+  </ol>
+
+  <h3>3. High P99 latency (&gt;2s)</h3>
+  <ol>
+    <li>Identify slow queries: <code>Pilih query, mean_exec_time FROM pg_stat_statements ORDER BY mean_exec_time DESC LIMIT 10;</code></li>
+    <li>Add missing indexes for hot query patterns</li>
+    <li>Check Redis hit rate — low hit rate means cache miss surge</li>
+    <li>Check external API response times if integrations are involved</li>
+    <li>Scale horizontally if CPU-bound</li>
+  </ol>
+
+  <h3>4. Gagal deployment</h3>
+  <ol>
+    <li>CI reports failure — check pipeline logs</li>
+    <li>If tests fail: fix, push, re-trigger</li>
+    <li>If docker push fails: check registry credentials in CI variables</li>
+    <li>If deploy SSH fails: verify <code>SSH_PRIVATE_KEY</code> variable and server firewall</li>
+    <li>If migrations fail: restore previous release image, investigate migration SQL</li>
+  </ol>
+
+  <h3>5. SSL certificate expiry</h3>
+  <ol>
+    <li>Alert fires 30 days before expiry</li>
+    <li>If using Let's Encrypt: <code>certbot renew --dry-run</code> then <code>certbot renew</code></li>
+    <li>Restart nginx after renewal: <code>systemctl reload nginx</code></li>
+    <li>If using cloud-managed cert: renew via cloud console</li>
+  </ol>
+
+  <!-- SLA -->
+  <h2 id="sla">SLA</h2>
+  <table>
+    <tr><th>Metric</th><th>Target</th></tr>
+    <tr><td>Uptime</td><td>99.5% monthly (max ~3.7 hours downtime/month)</td></tr>
+    <tr><td>API P95 response</td><td>&lt;500 ms</td></tr>
+    <tr><td>API P99 response</td><td>&lt;2000 ms</td></tr>
+    <tr><td>RTO</td><td>&lt;4 hours</td></tr>
+    <tr><td>RPO</td><td>&lt;24 hours</td></tr>
+    <tr><td>Support response (P0)</td><td>&lt;1 hour</td></tr>
+    <tr><td>Support response (P1)</td><td>&lt;4 hours</td></tr>
+  </table>
+
+  <!-- On-Call -->
+  <h2 id="oncall">On-Call Rotation</h2>
+  <table>
+    <tr><th>Role</th><th>Primary</th><th>Escalation</th></tr>
+    <tr><td>Backend / DevOps</td><td>DevCraftStudio11@outlook.com</td><td>DevCraftStudio11@outlook.com</td></tr>
+    <tr><td>Database</td><td>DevCraftStudio11@outlook.com</td><td>DevCraftStudio11@outlook.com</td></tr>
+  </table>
+  <p>Incident channel: <code>#incidents (Slack)</code></p>
+  <p>Alert tool: PagerDuty / OpsGenie / PagerDuty</p>
+
+</main>
+</body>
+</html>

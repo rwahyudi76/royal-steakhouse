@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>L'ÉCHELLE - Premium Steakhouse</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600&amp;family=Noto+Serif:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#342800",
+                        "on-primary-container": "#7b7979",
+                        "surface-container-lowest": "#0c0f0f",
+                        "inverse-on-surface": "#2f3131",
+                        "tertiary-fixed": "#e5e2e1",
+                        "primary-fixed": "#e5e2e1",
+                        "tertiary-container": "#0a0a0a",
+                        "primary-container": "#0a0a0a",
+                        "secondary": "#e9c349",
+                        "on-tertiary-container": "#7a7979",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "outline-variant": "#444748",
+                        "surface-bright": "#38393a",
+                        "inverse-surface": "#e2e2e2",
+                        "secondary-container": "#af8d11",
+                        "on-tertiary": "#313030",
+                        "error": "#ffb4ab",
+                        "on-surface": "#e2e2e2",
+                        "surface-container": "#1e2020",
+                        "surface-container-highest": "#333535",
+                        "surface-tint": "#c9c6c5",
+                        "outline": "#8e9192",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "on-secondary-fixed-variant": "#574500",
+                        "surface-dim": "#121414",
+                        "surface-container-low": "#1a1c1c",
+                        "primary-fixed-dim": "#c9c6c5",
+                        "secondary-fixed": "#ffe088",
+                        "on-primary": "#313030",
+                        "background": "#121414",
+                        "on-secondary": "#3c2f00",
+                        "surface-container-high": "#282a2b",
+                        "on-error": "#690005",
+                        "tertiary": "#c8c6c5",
+                        "error-container": "#93000a",
+                        "on-primary-fixed-variant": "#474646",
+                        "secondary-fixed-dim": "#e9c349",
+                        "on-secondary-fixed": "#241a00",
+                        "surface-variant": "#333535",
+                        "on-error-container": "#ffdad6",
+                        "inverse-primary": "#5f5e5e",
+                        "on-surface-variant": "#c4c7c7",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "surface": "#121414",
+                        "on-background": "#e2e2e2",
+                        "primary": "#c9c6c5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "section-padding": "120px",
+                        "margin-mobile": "16px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "h3": ["Noto Serif"],
+                        "body-lg": ["Epilogue"],
+                        "body-md": ["Epilogue"],
+                        "label-caps": ["Epilogue"],
+                        "h1": ["Noto Serif"],
+                        "h2": ["Noto Serif"]
+                    },
+                    "fontSize": {
+                        "h3": ["2rem", { "lineHeight": "1.3", "letterSpacing": "0", "fontWeight": "500" }],
+                        "body-lg": ["1.125rem", { "lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400" }],
+                        "body-md": ["1rem", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "label-caps": ["0.75rem", { "lineHeight": "1", "letterSpacing": "0.15em", "fontWeight": "600" }],
+                        "h1": ["4.5rem", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "h2": ["3rem", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased selection:bg-secondary selection:text-background overflow-x-hidden">
+<!-- TopNavBar (Shared Component) -->
+<nav class="fixed top-0 w-full z-50 border-b border-white/5 bg-[#0A0A0A]/90 backdrop-blur-xl">
+<div class="flex justify-between items-center max-w-[1440px] mx-auto px-12 py-6 border-b border-white/10">
+<div class="font-serif text-2xl font-light tracking-[0.2em] text-[#D4AF37]">L'ÉCHELLE</div>
+<div class="hidden md:flex items-center gap-8 font-serif text-lg tracking-wide">
+<!-- Active Navigation: The Experience matches landing page intent -->
+<a class="text-[#D4AF37] border-b-2 border-[#D4AF37] pb-1 opacity-80 transition-opacity" href="#">The Experience</a>
+<a class="text-white/70 hover:text-white transition-colors hover:text-[#D4AF37] transition-all duration-300" href="#">Menu</a>
+<a class="text-white/70 hover:text-white transition-colors hover:text-[#D4AF37] transition-all duration-300" href="#">Reservations</a>
+<a class="text-white/70 hover:text-white transition-colors hover:text-[#D4AF37] transition-all duration-300" href="#">Private Dining</a>
+<a class="text-white/70 hover:text-white transition-colors hover:text-[#D4AF37] transition-all duration-300" href="#">Our Story</a>
+</div>
+<a class="font-serif text-lg tracking-wide text-[#D4AF37] hover:text-[#D4AF37] transition-all duration-300 hidden md:block" href="#">Account</a>
+<!-- Mobile Menu Icon (Hidden on Desktop) -->
+<button class="md:hidden text-[#D4AF37]">
+<span class="material-symbols-outlined text-2xl">menu</span>
+</button>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative min-h-screen flex items-center justify-center pt-24 overflow-hidden">
+<!-- Background Image with deep vignette -->
+<div class="absolute inset-0 z-0 bg-surface-container-lowest">
+<img alt="Premium seared steak" class="w-full h-full object-cover opacity-40 mix-blend-luminosity" data-alt="Close up high contrast photography of a perfectly seared thick cut ribeye steak resting on a dark slate board with subtle smoke and moody directional lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdhwZ6Qqh_4Qjn3fFxzkcGv3tFqua_zRHrmzU0vQDDzCq15IriucS0VpPYLAMXbQ_Pj-KbZuddb56EgPbPVtbNwfYEV_4A4t31Csucn8E93Slr7uV_LwJhKPqOgddcJjpIIM7lTHPJdp7KStedUWazibswqQUuIXFCuq3wwh1wu1Ocv5orSzZ31cCvbrSjL_6H2AmAGguACu9r4NB1Tw2LxHdMqS9Az1Y4PAoTt84MbuKtEps0DAveJGsejru26ekLsDFGv8EVTP0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-background/90 via-transparent to-transparent"></div>
+</div>
+<div class="relative z-10 text-center max-w-container-max mx-auto px-gutter px-margin-mobile md:px-margin-desktop">
+<h1 class="font-h1 text-h1 text-secondary uppercase tracking-tight drop-shadow-2xl">
+                Smoke. Fire.<br/>Perfection.
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface mt-6 max-w-2xl mx-auto font-light">
+                An intimate exploration of primitive cooking techniques refined by modern culinary artistry. Welcome to the sanctuary of the sear.
+            </p>
+<div class="mt-12 flex flex-col sm:flex-row items-center justify-center gap-6">
+<a class="inline-flex items-center justify-center px-10 py-5 bg-secondary text-surface-container-lowest font-label-caps text-label-caps uppercase tracking-widest hover:bg-secondary-fixed transition-colors duration-300" href="#reserve">
+                    Reserve a Table
+                </a>
+<a class="inline-flex items-center justify-center px-10 py-5 border border-secondary text-secondary font-label-caps text-label-caps uppercase tracking-widest hover:bg-secondary/10 transition-colors duration-300" href="#menu">
+                    Explore the Menu
+                </a>
+</div>
+</div>
+</header>
+<!-- The Experience (Asymmetric Layout) -->
+<section class="py-section-padding bg-background relative" id="experience">
+<div class="max-w-container-max mx-auto px-gutter px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+<div class="col-span-1 md:col-span-5 md:col-start-2 order-2 md:order-1 relative z-10">
+<span class="font-label-caps text-label-caps text-secondary uppercase tracking-[0.2em] block mb-4">The Philosophy</span>
+<h2 class="font-h2 text-h2 text-on-surface mb-8">Obsidian &amp; Amber</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                        We reject the conventional brightly lit dining room. L'ÉCHELLE is designed as a quiet, atmospheric stage where the vibrancy of the cuisine commands absolute attention. 
+                    </p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">
+                        Our dry-aging chamber is a temple to time, carefully coaxing complex, nutty profiles from prime cuts before they meet the punishing heat of our white oak grill.
+                    </p>
+<a class="inline-flex items-center gap-2 text-secondary font-label-caps text-label-caps hover:text-secondary-fixed transition-colors group" href="#">
+                        Discover Our Story 
+                        <span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1">arrow_forward</span>
+</a>
+</div>
+<div class="col-span-1 md:col-span-5 md:col-start-8 order-1 md:order-2">
+<div class="relative w-full aspect-[4/5] border border-white/5 bg-surface-container overflow-hidden">
+<img alt="Restaurant interior ambiance" class="w-full h-full object-cover scale-105 hover:scale-100 transition-transform duration-1000" data-alt="Moody atmospheric shot of a dimly lit high end restaurant interior showcasing dark leather booths and warm amber lighting reflecting off polished glassware" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiPCf1Ndncdrit6t9T3j8I_swesk8zfp9Y_7iY7IsT9lcqr_4QP7iGwQZuXyxwGN-QNFSkB8wxpnd_yXaYa2lKQxTNfEfqZzVu4c2UOJoHz9us2vW3zOM_e1KetjL7Mge9sS63qucYYU6wBQVNb16TOaQZJIq0NZoEcdFY2fASCM-muSWuwyaAReQmlbQw5F2YuuURLKDUoyQQAbASU-4j7iofbI_NqOUhMaTkerro5_BjY3Mj6dCwwr4I50sMkKNnCywosJPWqHA"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Signature Cuts (Bento Grid) -->
+<section class="py-section-padding bg-surface-container-low border-y border-white/5" id="menu">
+<div class="max-w-container-max mx-auto px-gutter px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-16">
+<span class="font-label-caps text-label-caps text-secondary uppercase tracking-[0.2em] block mb-4">The Collection</span>
+<h2 class="font-h2 text-h2 text-on-surface">Masterpieces in Meat</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="group relative bg-surface border border-white/5 overflow-hidden hover:border-secondary transition-colors duration-500">
+<div class="h-72 overflow-hidden">
+<img alt="Tomahawk Ribeye" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" data-alt="Overhead view of a thick bone-in tomahawk steak crusted with coarse salt resting on a dark rustic wooden cutting board" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAryxSEB_V1baSI68UjAdOVObty3GC3ZMwZGapFgimTxIQXp25QNwNJ-4TAUOG7Mv69SB7v5sq9F9f1aMN-vwRpOB8QOBaiVmwZBEEggkU3xhJwO4icPymsdtlRslGKuxClJiVL5GzMhg0ISTXghONE-cM-PaWaIJLw2jHpLmPMzmcofhk4_JAbn7exzSJ9t4reqHyk-iWcPcP2NZJLObdV4H-IaPxiKttKVyzsJrJbCGaPlfzIUfNfYie2XJvEvltNKSL0W_R9g1c"/>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-baseline mb-4">
+<h3 class="font-h3 text-h3 text-on-surface">Tomahawk</h3>
+<span class="font-label-caps text-label-caps text-secondary">42oz</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            Dry-aged for 45 days. A profound depth of flavor with an exceptional cap, carved tableside.
+                        </p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group relative bg-surface border border-white/5 overflow-hidden hover:border-secondary transition-colors duration-500">
+<div class="h-72 overflow-hidden">
+<img alt="A5 Wagyu Filet" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" data-alt="Elegant presentation of sliced rare wagyu beef filet mignon on a matte black ceramic plate accompanied by charred asparagus and a dark reduction sauce" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFhHC47UKJJWDkFjqTYsUq7ZLCX4340Iz9iDqwKl8JbgSaeKjmO24EgW0lxld7ILQaACjLEIhHllFPdvkVwHnHIEtqARI0Xn3XR9gDZmzyWCcJW9BBDVJbj0rNoyPZ5Zh6PGl4sag3nmYsGr9rp0qIJXmpCtuUCBQBnWPn79k64HiCYs4kuMe5W4VPWnf0ONgOOj2oqtRzPxWwLvx-1Egnm56CjJwPeJk3IDbE-eWaoloh-SjB0bBNy5x0Tr8vWYXi2S05wazXNtw"/>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-baseline mb-4">
+<h3 class="font-h3 text-h3 text-on-surface">A5 Wagyu</h3>
+<span class="font-label-caps text-label-caps text-secondary">8oz</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            Miyazaki Prefecture. Unparalleled marbling that melts at body temperature, served with black garlic jus.
+                        </p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group relative bg-surface border border-white/5 overflow-hidden hover:border-secondary transition-colors duration-500">
+<div class="h-72 overflow-hidden">
+<img alt="Smoked Old Fashioned" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" data-alt="Close up of a crystal rocks glass filled with amber bourbon and a single large clear ice cube resting on a dark bar top" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBA87erz05HwTTnl8RlpMpjvWTyexEbgHBaLoPXPqsq2wn2whH2TbO73uKD14fJva6lToRbXJOZCVfJRB-70sxcuguh6m3_k7Qam527Jmkq4OBvG8RN2dPKtk0scFb6056ViVGNiyK9WaZ9zRxuFD9-mE8V3cMDNzoojB-T5DItPezuz9c0QXZECyzYq_GYPIYHv7IB_KHpbJDQDSYaDHE-KCyhjmTU4OQSgTHGRsNYgh9NgLLCAYLFelw1oTD8qG7zo3v3_kme8ys"/>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-baseline mb-4">
+<h3 class="font-h3 text-h3 text-on-surface">The Ember</h3>
+<span class="font-label-caps text-label-caps text-secondary">Cocktail</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            Our signature smoked Old Fashioned. 12-year bourbon, hickory smoke, and house-made angostura bitters.
+                        </p>
+</div>
+</div>
+</div>
+<div class="mt-16 text-center">
+<a class="inline-flex text-secondary font-label-caps text-label-caps uppercase border-b border-secondary pb-1 hover:text-white hover:border-white transition-colors" href="#menu">
+                    View Full Menu
+                </a>
+</div>
+</div>
+</section>
+<!-- Social Feed / Testimonials (Glassmorphism inspired) -->
+<section class="py-section-padding bg-background relative overflow-hidden">
+<!-- Abstract background elements -->
+<div class="absolute top-0 right-0 w-[800px] h-[800px] bg-secondary/5 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/3"></div>
+<div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-surface-container-highest/20 rounded-full blur-[100px] translate-y-1/3 -translate-x-1/4"></div>
+<div class="max-w-container-max mx-auto px-gutter px-margin-mobile md:px-margin-desktop relative z-10">
+<h2 class="font-h2 text-h2 text-on-surface text-center mb-16">Whispers in the Dark</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Review 1 -->
+<div class="bg-surface-container-highest/30 backdrop-blur-md border border-white/5 p-10 flex flex-col justify-between">
+<div>
+<div class="flex gap-1 text-secondary mb-6">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant italic font-light leading-relaxed">
+                            "A culinary revelation. The dry-aged ribeye was an exercise in pure decadence. The ambiance is beautifully moody—a true escape."
+                        </p>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface uppercase mt-8 block">— The Gastronomic Times</span>
+</div>
+<!-- Review 2 -->
+<div class="bg-surface-container-highest/30 backdrop-blur-md border border-white/5 p-10 flex flex-col justify-between mt-0 lg:mt-12">
+<div>
+<div class="flex gap-1 text-secondary mb-6">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant italic font-light leading-relaxed">
+                            "Impeccable service that feels anticipatory rather than intrusive. The caviar service followed by the wagyu is a must."
+                        </p>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface uppercase mt-8 block">— Jonathan R., Elite Guide</span>
+</div>
+<!-- Review 3 -->
+<div class="bg-surface-container-highest/30 backdrop-blur-md border border-white/5 p-10 flex flex-col justify-between hidden lg:flex">
+<div>
+<div class="flex gap-1 text-secondary mb-6">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant italic font-light leading-relaxed">
+                            "L'ÉCHELLE doesn't just serve food; they curate an unforgettable evening. The sommelier's pairings were extraordinary."
+                        </p>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface uppercase mt-8 block">— Victoria M.</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Reservation CTA Block -->
+<section class="py-section-padding bg-[#0A0A0A] border-t border-white/5 text-center">
+<div class="max-w-3xl mx-auto px-gutter px-margin-mobile">
+<h2 class="font-h1 text-h1 text-white mb-6">Secure Your Table</h2>
+<p class="font-body-lg text-body-lg text-white/60 mb-12">
+                Reservations are released 30 days in advance. For private dining inquiries or parties larger than six, please contact our concierge directly.
+            </p>
+<form class="max-w-md mx-auto flex flex-col gap-6">
+<div class="relative">
+<label class="font-label-caps text-label-caps text-white/50 uppercase block mb-2 text-left">Date &amp; Time</label>
+<input class="w-full bg-transparent border-0 border-b border-white/20 px-0 py-3 text-white focus:ring-0 focus:border-[#D4AF37] font-body-md transition-colors placeholder:text-white/20" placeholder="Select Date" type="text"/>
+</div>
+<div class="relative">
+<label class="font-label-caps text-label-caps text-white/50 uppercase block mb-2 text-left">Party Size</label>
+<select class="w-full bg-transparent border-0 border-b border-white/20 px-0 py-3 text-white focus:ring-0 focus:border-[#D4AF37] font-body-md transition-colors appearance-none">
+<option class="bg-[#1A1A1A]" value="2">2 Guests</option>
+<option class="bg-[#1A1A1A]" value="3">3 Guests</option>
+<option class="bg-[#1A1A1A]" value="4">4 Guests</option>
+<option class="bg-[#1A1A1A]" value="5">5 Guests</option>
+<option class="bg-[#1A1A1A]" value="6">6 Guests</option>
+</select>
+</div>
+<button class="mt-8 w-full py-4 bg-[#D4AF37] text-[#0A0A0A] font-label-caps text-label-caps uppercase tracking-widest hover:bg-white transition-colors duration-300" type="button">
+                    Find Availability
+                </button>
+</form>
+</div>
+</section>
+<!-- Footer (Shared Component) -->
+<footer class="bg-[#0A0A0A] w-full pt-32 pb-12 px-12 border-t border-white/5">
+<div class="border-t border-white/10 max-w-7xl mx-auto flex flex-col items-center gap-12 pt-16">
+<div class="font-serif text-3xl text-white">L'ÉCHELLE</div>
+<div class="flex flex-wrap justify-center gap-8 font-sans text-[10px] tracking-widest uppercase text-white/30">
+<a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-white transition-colors" href="#">Press Kit</a>
+<a class="hover:text-white transition-colors" href="#">Contact</a>
+</div>
+<div class="font-sans text-[10px] tracking-widest uppercase text-[#D4AF37] opacity-100 text-center">
+                © 2024 L'ÉCHELLE GASTRONOMY. ALL RIGHTS RESERVED.
+            </div>
+</div>
+</footer>
+</body></html>

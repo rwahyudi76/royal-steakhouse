@@ -1,0 +1,12 @@
+{
+  "name": "Royal Steakhouse",
+  "short_name": "Royal Steak",
+  "description": "Premium steakhouse in Jakarta — QR ordering, live kitchen display",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#121414",
+  "background_color": "#121414",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

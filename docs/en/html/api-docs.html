@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>royal-steakhouse — API Reference</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#c9d1d9;--muted:#8b949e;--accent:#58a6ff;--get:#3fb950;--post:#d29922;--put:#58a6ff;--patch:#bf91f3;--delete:#f85149;--sidebar-w:280px; }
+    body { background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;display:flex;min-height:100vh; }
+    nav { width:var(--sidebar-w);min-height:100vh;background:var(--surface);border-right:1px solid var(--border);padding:1.5rem 1rem;position:sticky;top:0;overflow-y:auto;flex-shrink:0; }
+    nav h2 { font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:1rem; }
+    nav ul { list-style:none; }
+    nav ul li { margin-bottom:.2rem; }
+    nav ul li a { display:flex;align-items:center;gap:.4rem;padding:.3rem .4rem;border-radius:4px;color:var(--text);text-decoration:none;font-size:.8rem; }
+    nav ul li a:hover { background:var(--border); }
+    .method-badge { font-size:.65rem;font-weight:700;padding:.1em .4em;border-radius:3px;flex-shrink:0;min-width:40px;text-align:center; }
+    .GET    { background:rgba(63,185,80,.2);color:var(--get); }
+    .POST   { background:rgba(210,153,34,.2);color:var(--post); }
+    .PUT    { background:rgba(88,166,255,.2);color:var(--put); }
+    .PATCH  { background:rgba(191,145,243,.2);color:var(--patch); }
+    .DELETE { background:rgba(248,81,73,.2);color:var(--delete); }
+    main { flex:1;max-width:900px;padding:3rem 2rem; }
+    h1 { font-size:2rem;margin-bottom:.5rem; }
+    h2 { font-size:1.2rem;margin:2.5rem 0 .75rem;padding-bottom:.4rem;border-bottom:1px solid var(--border);color:var(--muted); }
+    .endpoint { background:var(--surface);border:1px solid var(--border);border-radius:8px;margin-bottom:1.5rem;overflow:hidden; }
+    .endpoint-header { display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;cursor:pointer;user-select:none; }
+    .endpoint-header:hover { background:var(--border); }
+    .endpoint-path { font-family:'Courier New',monospace;font-size:.9rem; }
+    .endpoint-summary { color:var(--muted);font-size:.85rem; }
+    .endpoint-body { padding:1rem;border-top:1px solid var(--border); }
+    .param-table { width:100%;border-collapse:collapse;font-size:.85rem;margin-bottom:1rem; }
+    .param-table th { background:rgba(255,255,255,.03);text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--border);color:var(--muted); }
+    .param-table td { padding:.5rem .75rem;border-bottom:1px solid var(--border); }
+    .required { color:var(--delete);font-size:.75rem;font-weight:700; }
+    .type-badge { background:var(--bg);border:1px solid var(--border);border-radius:3px;padding:.1em .35em;font-size:.75em;font-family:'Courier New',monospace; }
+    pre { background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:.75rem 1rem;overflow-x:auto;font-size:.85rem;margin-bottom:1rem; }
+    .response-block { margin-bottom:.75rem; }
+    .response-status { font-weight:700;margin-bottom:.25rem;font-size:.875rem; }
+    .status-2xx { color:var(--get); }
+    .status-4xx { color:var(--post); }
+    .status-5xx { color:var(--delete); }
+    .auth-note { border-left:3px solid var(--accent);background:rgba(88,166,255,.08);padding:.5rem .75rem;border-radius:0 4px 4px 0;font-size:.85rem;margin-bottom:1rem; }
+    @media print { nav { display:none; } main { padding:1rem; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <h2>royal-steakhouse API</h2>
+  <div style="font-size:.8rem;color:var(--muted);margin-bottom:.75rem;">Base URL: <code style="font-size:.75rem">http://localhost:4000/api/v1</code></div>
+  <ul>
+    
+    <li>
+      <a href="#get--item--menu-item-id-">
+        <span class="method-badge GET">GET</span>
+        <span style="font-size:.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">/item/{menu_item_id}</span>
+      </a>
+    </li>
+    
+    <li>
+      <a href="#get--item--menu-item-id--summary">
+        <span class="method-badge GET">GET</span>
+        <span style="font-size:.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">/item/{menu_item_id}/summary</span>
+      </a>
+    </li>
+    
+    <li>
+      <a href="#get--my">
+        <span class="method-badge GET">GET</span>
+        <span style="font-size:.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">/my</span>
+      </a>
+    </li>
+    
+  </ul>
+</nav>
+
+<main>
+
+  <h1>royal-steakhouse — API Reference</h1>
+  <p><em>Version v1 &nbsp;|&nbsp; Generated 2026-04-26</em></p>
+  <p>Base URL: <code>http://localhost:4000/api/v1</code></p>
+
+  <h2>Authentication</h2>
+  <p>All endpoints marked <strong>Auth required</strong> expect a Bearer token in the Authorization header:</p>
+  <pre><code>Authorization: Bearer &lt;your-jwt-token&gt;</code></pre>
+  <p>Obtain a token via <code>POST /auth/login</code>. Tokens expire after <code>15m</code>.</p>
+
+  <h2>Endpoints</h2>
+
+  
+  <div class="endpoint" id="get--item--menu-item-id-">
+    <div class="endpoint-header">
+      <span class="method-badge GET">GET</span>
+      <span class="endpoint-path">/item/{menu_item_id}</span>
+      <span class="endpoint-summary">Retrieve {menu item id}</span>
+    </div>
+    <div class="endpoint-body">
+      
+      <div class="auth-note">Requires authentication — include <code>Authorization: Bearer &lt;token&gt;</code></div>
+      
+
+      <p>GET endpoint at //item/{menu_item_id}. Returns JSON response.</p>
+
+      
+      <strong>Path Parameters</strong>
+      <table class="param-table">
+        <tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr>
+        
+      </table>
+      
+
+      
+
+      
+
+      <strong>Responses</strong>
+      <div class="response-block">
+        <div class="response-status status-2xx">200 — OK</div>
+        <pre><code>{
+  "data": {...},
+  "message": "success"
+}</code></pre>
+      </div>
+      <div class="response-block">
+        <div class="response-status status-4xx">401 — Unauthorized</div>
+        <pre><code>{ "error": "unauthorized", "message": "Missing or invalid token" }</code></pre>
+      </div>
+      <div class="response-block">
+        <div class="response-status status-4xx">422 — Validation Error</div>
+        <pre><code>{ "errors": [{ "field": "id", "message": "is required" }] }</code></pre>
+      </div>
+      <div class="response-block">
+        <div class="response-status status-4xx">404 — Not Found</div>
+        <pre><code>{ "error": "not_found", "message": "Resource not found" }</code></pre>
+      </div>
+    </div>
+  </div>
+  
+  <div class="endpoint" id="get--item--menu-item-id--summary">
+    <div class="endpoint-header">
+      <span class="method-badge GET">GET</span>
+      <span class="endpoint-path">/item/{menu_item_id}/summary</span>
+      <span class="endpoint-summary">Retrieve summary</span>
+    </div>
+    <div class="endpoint-body">
+      
+      <div class="auth-note">Requires authentication — include <code>Authorization: Bearer &lt;token&gt;</code></div>
+      
+
+      <p>GET endpoint at //item/{menu_item_id}/summary. Returns JSON response.</p>
+
+      
+      <strong>Path Parameters</strong>
+      <table class="param-table">
+        <tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr>
+        
+      </table>
+      
+
+      
+
+      
+
+      <strong>Responses</strong>
+      <div class="response-block">
+        <div class="response-status status-2xx">200 — OK</div>
+        <pre><code>{
+  "data": {...},
+  "message": "success"
+}</code></pre>
+      </div>
+      <div class="response-block">
+        <div class="response-status status-4xx">401 — Unauthorized</div>
+        <pre><code>{ "error": "unauthorized", "message": "Missing or invalid token" }</code></pre>
+      </div>
+      <div class="response-block">
+        <div class="response-status status-4xx">422 — Validation Error</div>
+        <pre><code>{ "errors": [{ "field": "id", "message": "is required" }] }</code></pre>
+      </div>
+      <div class="response-block">
+        <div class="response-status status-4xx">404 — Not Found</div>
+        <pre><code>{ "error": "not_found", "message": "Resource not found" }</code></pre>
+      </div>
+    </div>
+  </div>
+  
+  <div class="endpoint" id="get--my">
+    <div class="endpoint-header">
+      <span class="method-badge GET">GET</span>
+      <span class="endpoint-path">/my</span>
+      <span class="endpoint-summary">Retrieve my</span>
+    </div>
+    <div class="endpoint-body">
+      
+      <div class="auth-note">Requires authentication — include <code>Authorization: Bearer &lt;token&gt;</code></div>
+      
+
+      <p>GET endpoint at //my. Returns JSON response.</p>
+
+      
+
+      
+
+      
+
+      <strong>Responses</strong>
+      <div class="response-block">
+        <div class="response-status status-2xx">200 — OK</div>
+        <pre><code>{
+  "data": {...},
+  "message": "success"
+}</code></pre>
+      </div>
+      <div class="response-block">
+        <div class="response-status status-4xx">401 — Unauthorized</div>
+        <pre><code>{ "error": "unauthorized", "message": "Missing or invalid token" }</code></pre>
+      </div>
+      <div class="response-block">
+        <div class="response-status status-4xx">422 — Validation Error</div>
+        <pre><code>{ "errors": [{ "field": "id", "message": "is required" }] }</code></pre>
+      </div>
+      <div class="response-block">
+        <div class="response-status status-4xx">404 — Not Found</div>
+        <pre><code>{ "error": "not_found", "message": "Resource not found" }</code></pre>
+      </div>
+    </div>
+  </div>
+  
+
+</main>
+</body>
+</html>

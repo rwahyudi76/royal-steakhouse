@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Digital Menu - Table 14</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600&amp;family=Noto+Serif:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#342800",
+                        "on-primary-container": "#7b7979",
+                        "surface-container-lowest": "#0c0f0f",
+                        "inverse-on-surface": "#2f3131",
+                        "tertiary-fixed": "#e5e2e1",
+                        "primary-fixed": "#e5e2e1",
+                        "tertiary-container": "#0a0a0a",
+                        "primary-container": "#0a0a0a",
+                        "secondary": "#e9c349",
+                        "on-tertiary-container": "#7a7979",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "outline-variant": "#444748",
+                        "surface-bright": "#38393a",
+                        "inverse-surface": "#e2e2e2",
+                        "secondary-container": "#af8d11",
+                        "on-tertiary": "#313030",
+                        "error": "#ffb4ab",
+                        "on-surface": "#e2e2e2",
+                        "surface-container": "#1e2020",
+                        "surface-container-highest": "#333535",
+                        "surface-tint": "#c9c6c5",
+                        "outline": "#8e9192",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "on-secondary-fixed-variant": "#574500",
+                        "surface-dim": "#121414",
+                        "surface-container-low": "#1a1c1c",
+                        "primary-fixed-dim": "#c9c6c5",
+                        "secondary-fixed": "#ffe088",
+                        "on-primary": "#313030",
+                        "background": "#121414",
+                        "on-secondary": "#3c2f00",
+                        "surface-container-high": "#282a2b",
+                        "on-error": "#690005",
+                        "tertiary": "#c8c6c5",
+                        "error-container": "#93000a",
+                        "on-primary-fixed-variant": "#474646",
+                        "secondary-fixed-dim": "#e9c349",
+                        "on-secondary-fixed": "#241a00",
+                        "surface-variant": "#333535",
+                        "on-error-container": "#ffdad6",
+                        "inverse-primary": "#5f5e5e",
+                        "on-surface-variant": "#c4c7c7",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "surface": "#121414",
+                        "on-background": "#e2e2e2",
+                        "primary": "#c9c6c5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "section-padding": "120px",
+                        "margin-mobile": "16px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "h3": ["Noto Serif"],
+                        "body-lg": ["Epilogue"],
+                        "body-md": ["Epilogue"],
+                        "label-caps": ["Epilogue"],
+                        "h1": ["Noto Serif"],
+                        "h2": ["Noto Serif"]
+                    },
+                    "fontSize": {
+                        "h3": ["2rem", { "lineHeight": "1.3", "letterSpacing": "0", "fontWeight": "500" }],
+                        "body-lg": ["1.125rem", { "lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400" }],
+                        "body-md": ["1rem", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "label-caps": ["0.75rem", { "lineHeight": "1", "letterSpacing": "0.15em", "fontWeight": "600" }],
+                        "h1": ["4.5rem", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "h2": ["3rem", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .text-truncate-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        /* Custom scrollbar for deep dark aesthetic */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #121414; }
+        ::-webkit-scrollbar-thumb { background: #333535; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #af8d11; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col pt-32 pb-32 selection:bg-secondary selection:text-on-secondary">
+<!-- TopNavBar Shared Component -->
+<nav class="fixed top-0 w-full z-50 border-b border-white/5 bg-[#0A0A0A]/90 backdrop-blur-xl transition-all duration-300">
+<div class="flex justify-between items-center max-w-[1440px] mx-auto px-12 py-6">
+<div class="font-serif text-2xl font-light tracking-[0.2em] text-[#D4AF37]">
+                L'ÉCHELLE
+            </div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-serif text-lg tracking-wide text-white/70 hover:text-white transition-colors hover:text-[#D4AF37] transition-all duration-300" href="#">The Experience</a>
+<a class="font-serif text-lg tracking-wide text-[#D4AF37] border-b-2 border-[#D4AF37] pb-1 opacity-80 transition-opacity" href="#">Menu</a>
+<a class="font-serif text-lg tracking-wide text-white/70 hover:text-white transition-colors hover:text-[#D4AF37] transition-all duration-300" href="#">Reservations</a>
+<a class="font-serif text-lg tracking-wide text-white/70 hover:text-white transition-colors hover:text-[#D4AF37] transition-all duration-300" href="#">Private Dining</a>
+<a class="font-serif text-lg tracking-wide text-white/70 hover:text-white transition-colors hover:text-[#D4AF37] transition-all duration-300" href="#">Our Story</a>
+</div>
+<button class="font-serif text-lg tracking-wide text-[#D4AF37] hover:text-[#D4AF37] transition-all duration-300">
+                Account
+            </button>
+</div>
+</nav>
+<main class="flex-grow max-w-container-max mx-auto w-full px-gutter md:px-margin-desktop">
+<!-- Context Header -->
+<header class="text-center mb-16 pt-8">
+<span class="font-label-caps text-label-caps text-secondary tracking-[0.2em] uppercase mb-4 block">Franchise Downtown</span>
+<h1 class="font-h1 text-h1 text-on-background mb-6">Table 14</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Explore our curated selection of seasonal dishes, prime cuts, and exquisite pairings.</p>
+</header>
+<!-- Category Navigation (Sticky) -->
+<div class="sticky top-24 z-40 bg-background/95 backdrop-blur-md py-4 mb-section-padding border-b border-surface-variant -mx-gutter px-gutter md:-mx-margin-desktop md:px-margin-desktop overflow-x-auto no-scrollbar">
+<div class="flex gap-8 min-w-max justify-center">
+<a class="font-label-caps text-label-caps text-secondary border-b border-secondary pb-2 uppercase tracking-widest" href="#starters">Starters</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-background pb-2 transition-colors uppercase tracking-widest" href="#steaks">Steaks</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-background pb-2 transition-colors uppercase tracking-widest" href="#mains">European Mains</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-background pb-2 transition-colors uppercase tracking-widest" href="#desserts">Desserts</a>
+</div>
+</div>
+<!-- Menu Section: Starters -->
+<section class="mb-section-padding scroll-mt-48" id="starters">
+<div class="flex items-end justify-between mb-12 border-b border-surface-variant pb-4">
+<h2 class="font-h2 text-h2 text-on-background">Prelude</h2>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Starters &amp; Raw Bar</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Item Card 1 -->
+<article class="bg-surface-container flex flex-col group border border-white/5 hover:border-secondary/30 transition-colors duration-500">
+<div class="relative h-64 overflow-hidden bg-surface-dim">
+<div class="absolute inset-0 bg-gradient-to-t from-[#1A1A1A] to-transparent z-10 opacity-60"></div>
+<img alt="Wagyu Carpaccio" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-in-out filter brightness-90 contrast-125" data-alt="Thinly sliced raw wagyu beef carpaccio arranged on a dark slate plate with shaved black truffles, micro-greens, and a drizzle of golden olive oil under moody directional lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTf_sVo9yuEM0LMtjV0RwyYpBObsxB8gdsxUCigVQwwrsDJk9nrkUqoF2l5AOATLOr28NwdibBgAHbTLsxVpKDdBdQjCRqfuJORRjjSiLclIrBV2oe8892DaMUG-6lXLNBkCFNXm1xtxOCDQwda5Dvf1zA2PYYKl42vtBcDVpWyMyc4vy1Nh4yc55aO46da0aqb0g-pGVBKKRLqyjr4DjOinJLuPDRx03Kv6UkH3zAupb4bpWb5HfLWHZqdKQLbjnIp6HUc8tnK-4"/>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-h3 text-h3 text-on-background">Wagyu Carpaccio</h3>
+<span class="font-body-lg text-body-lg text-secondary">$32</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-grow text-truncate-2">A5 Miyazaki Wagyu, shaved black truffle, aged parmesan crisp, cured egg yolk, white truffle oil.</p>
+<button class="w-full bg-transparent border border-secondary text-secondary font-label-caps text-label-caps uppercase py-4 hover:bg-secondary hover:text-on-secondary transition-all duration-300 flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span> Add to Order
+                        </button>
+</div>
+</article>
+<!-- Item Card 2 -->
+<article class="bg-surface-container flex flex-col group border border-white/5 hover:border-secondary/30 transition-colors duration-500">
+<div class="relative h-64 overflow-hidden bg-surface-dim">
+<div class="absolute inset-0 bg-gradient-to-t from-[#1A1A1A] to-transparent z-10 opacity-60"></div>
+<img alt="Oysters Rockefeller" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-in-out filter brightness-90 contrast-125" data-alt="Six fresh oysters on a bed of dark crushed ice, topped with rich green spinach herb butter crust, illuminated by warm subtle spotlighting against a black background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAagv4nOV_mDK-UEc5co7vfPNG59XeZFMf0GnMPS1W5UsHvqQdiWWOdySG4qpQKLVdqnZ4B_8H8F50XFDlR8SVERxsWobWp0ybNleB1mLQPaaBdvLY1Jb5hRELGNTGHKvN-2ANtB-FuEcuPygsgADiIjk-0qxzuE5Q0VAipoVT3o5YWr6MmHgbX_7zhqYIdU8iTGifA1YLJZg2QrJH_m4vO2xdIdczvjsZWnngpiBuDaIUIG7AVIo2Nk-sZWZGNMR1F_IZ9oUyYUIY"/>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-h3 text-h3 text-on-background">Oysters Rockefeller</h3>
+<span class="font-body-lg text-body-lg text-secondary">$28</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-grow text-truncate-2">Half-dozen Kumamoto oysters, absinthe-infused spinach, smoked bacon, gruyère crust.</p>
+<button class="w-full bg-transparent border border-secondary text-secondary font-label-caps text-label-caps uppercase py-4 hover:bg-secondary hover:text-on-secondary transition-all duration-300 flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span> Add to Order
+                        </button>
+</div>
+</article>
+</div>
+</section>
+<!-- Menu Section: Steaks (Featured Layout) -->
+<section class="mb-section-padding scroll-mt-48" id="steaks">
+<div class="flex items-end justify-between mb-12 border-b border-surface-variant pb-4">
+<h2 class="font-h2 text-h2 text-on-background">The Block</h2>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Prime Cuts &amp; Aging</span>
+</div>
+<!-- Featured Item -->
+<article class="bg-surface-container border border-secondary relative overflow-hidden mb-gutter group flex flex-col md:flex-row">
+<div class="absolute top-4 left-4 bg-secondary text-on-secondary px-3 py-1 font-label-caps text-[10px] uppercase tracking-widest z-20">Signature</div>
+<div class="w-full md:w-1/2 lg:w-3/5 relative h-80 md:h-auto overflow-hidden bg-surface-dim">
+<div class="absolute inset-0 bg-gradient-to-r from-transparent to-[#1A1A1A] z-10 hidden md:block opacity-80"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-[#1A1A1A] to-transparent z-10 md:hidden opacity-80"></div>
+<img alt="Tomahawk Ribeye" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000 ease-in-out filter brightness-90 contrast-125" data-alt="Massive perfectly charred Tomahawk steak resting on a dark wooden cutting board, juices glistening, sprinkled with coarse sea salt, surrounded by roasted garlic bulbs in dramatic cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEnQjv5zv8LZpVsBk1zwLV7z1Srz6rusUhXkgfswP_So3ee84hMeWX-0LDFZSoLrd0nEX0tdriTBCAPyCC81I1tTaAzBy6TACUHKbw_PAJoIxRdffUZuwpbOvG4JYcKZKjvU0DZn_jpgtMDwvfkTh51pjy2NGiWnPaVOTCzAjobOiUkywsIV4b9CLeJ_1NVMpBZpzeVBpVAYSYivjusSkwP_ASNzZfhqMXaHsv9t9lMjP3v7drKZ3rMFM1EzuxQr-uDQ5y0oo5cvo"/>
+</div>
+<div class="w-full md:w-1/2 lg:w-2/5 p-8 md:p-12 flex flex-col justify-center relative z-20 bg-surface-container/90 md:bg-transparent">
+<div class="flex justify-between items-baseline mb-4">
+<h3 class="font-h3 text-h3 text-on-background text-4xl">42oz Tomahawk</h3>
+<span class="font-body-lg text-body-lg text-secondary pl-4">$185</span>
+</div>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest mb-6">Dry-Aged 45 Days · Serves 2</p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow text-lg">Our masterfully frenched, bone-in ribeye. Dry-aged in-house for 45 days to intensify flavor and tenderness. Served with roasted bone marrow butter and wild mushrooms.</p>
+<button class="w-full bg-secondary text-on-secondary font-label-caps text-label-caps uppercase py-5 hover:bg-[#ffe088] transition-colors duration-300 flex justify-center items-center gap-2 tracking-[0.1em]">
+<span class="material-symbols-outlined">add_shopping_cart</span> Add to Order
+                    </button>
+</div>
+</article>
+<!-- Regular Steaks Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Classic List Style for lesser items to show hierarchy -->
+<div class="flex flex-col gap-6">
+<article class="flex justify-between items-start group py-4 border-b border-surface-variant hover:border-secondary/50 transition-colors">
+<div class="flex-grow pr-8">
+<h3 class="font-h3 text-xl text-on-background mb-1 group-hover:text-secondary transition-colors">8oz Filet Mignon</h3>
+<p class="font-body-md text-sm text-on-surface-variant mb-3">Center cut, intensely tender, finished with herb butter.</p>
+<button class="text-secondary font-label-caps text-[10px] uppercase tracking-widest hover:text-white transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">add</span> Add
+                            </button>
+</div>
+<span class="font-body-lg text-on-background">$65</span>
+</article>
+<article class="flex justify-between items-start group py-4 border-b border-surface-variant hover:border-secondary/50 transition-colors">
+<div class="flex-grow pr-8">
+<h3 class="font-h3 text-xl text-on-background mb-1 group-hover:text-secondary transition-colors">16oz New York Strip</h3>
+<p class="font-body-md text-sm text-on-surface-variant mb-3">Prime cut, robust flavor, firm texture.</p>
+<button class="text-secondary font-label-caps text-[10px] uppercase tracking-widest hover:text-white transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">add</span> Add
+                            </button>
+</div>
+<span class="font-body-lg text-on-background">$72</span>
+</article>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Shared Component -->
+<footer class="w-full pt-32 pb-12 px-12 border-t border-white/5 border-t border-white/10 bg-[#0A0A0A] mt-auto">
+<div class="max-w-7xl mx-auto flex flex-col items-center gap-12">
+<div class="font-serif text-3xl text-white">
+                L'ÉCHELLE
+            </div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-sans text-[10px] tracking-widest uppercase text-white/30 hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="font-sans text-[10px] tracking-widest uppercase text-white/30 hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="font-sans text-[10px] tracking-widest uppercase text-white/30 hover:text-white transition-colors" href="#">Press Kit</a>
+<a class="font-sans text-[10px] tracking-widest uppercase text-white/30 hover:text-white transition-colors" href="#">Contact</a>
+</div>
+<p class="font-sans text-[10px] tracking-widest uppercase text-white/30">
+                © 2024 L'ÉCHELLE GASTRONOMY. ALL RIGHTS RESERVED.
+            </p>
+</div>
+</footer>
+<!-- Persistent Cart/Order Bar -->
+<div class="fixed bottom-0 left-0 w-full z-[100] bg-[#0A0A0A] border-t border-secondary/20 shadow-[0_-10px_40px_rgba(0,0,0,0.8)] backdrop-blur-md">
+<div class="max-w-container-max mx-auto px-gutter py-4 flex justify-between items-center">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Table 14 Order</span>
+<div class="flex items-baseline gap-3">
+<span class="font-body-md text-on-background">2 Items</span>
+<span class="text-secondary/50 font-body-md">|</span>
+<span class="font-h3 text-xl text-secondary">$217.00</span>
+</div>
+</div>
+<button class="bg-secondary text-on-secondary font-label-caps text-label-caps uppercase px-8 py-4 hover:bg-[#ffe088] transition-colors duration-300 flex items-center gap-3 tracking-[0.1em]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+                View Order
+            </button>
+</div>
+</div>
+</body></html>

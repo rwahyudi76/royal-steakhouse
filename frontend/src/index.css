@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    border-radius: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #121414;
+    color: #E2E2E2;
+    font-family: 'Epilogue', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Noto Serif', Georgia, serif;
+  }
+
+  ::selection {
+    background-color: #E9C349;
+    color: #121414;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #121414;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #333535;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #E9C349;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #E2E2E2;
+    -webkit-box-shadow: 0 0 0px 1000px #1A1C1C inset;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+}
+
+@layer utilities {
+  /* Navigation link hover */
+  nav a:hover {
+    color: #E9C349;
+  }
+
+  /* Generic button hover fallback */
+  button:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+
+  /* Gold accent hover for interactive elements */
+  a:hover {
+    transition: color 0.2s ease;
+  }
+}
+
+@layer components {
+  .gold-gradient {
+    background: linear-gradient(135deg, #E9C349 0%, #AF8D11 100%);
+  }
+
+  .text-gold-gradient {
+    background: linear-gradient(135deg, #E9C349 0%, #AF8D11 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-spacing {
+    @apply py-[120px] px-6;
+  }
+
+  .container-narrow {
+    @apply max-w-7xl mx-auto;
+  }
+}
