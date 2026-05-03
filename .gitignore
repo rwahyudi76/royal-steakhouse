@@ -29,3 +29,5 @@ rabbitmq_data/
 
 # Ruff cache
 .ruff_cache/
+node_modules/
+docs/credential-handoff.md
