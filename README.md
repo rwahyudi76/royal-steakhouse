@@ -265,3 +265,31 @@ See `backend/.env.example` for all configuration options.
 ## License
 
 Portfolio project - not for commercial use.
+
+---
+
+## Bahasa Indonesia
+
+### Tentang Proyek
+
+Royal Steakhouse adalah platform manajemen restoran premium dengan sistem pemesanan QR, kitchen display real-time, reservasi online, dan integrasi pembayaran Midtrans. Dirancang untuk deployment multi-franchise.
+
+### Fitur Utama
+
+- **Menu Digital QR** — Scan QR di meja untuk melihat menu lengkap dengan harga IDR.
+- **Kitchen Display System** — Dashboard real-time untuk manajemen pesanan di dapur.
+- **Reservasi Online** — Sistem booking 24/7 tanpa intervensi staff.
+- **Social Dining Feed** — Feed sosial untuk membangun komunitas dan repeat visits.
+- **AI Chatbot** — Asisten virtual untuk rekomendasi menu dan FAQ.
+- **Pembayaran Midtrans** — Integrasi payment gateway lokal Indonesia.
+- **Multi-Franchise** — Satu platform untuk banyak cabang restoran.
+
+### Teknologi
+
+Python, FastAPI, React, PostgreSQL, Redis, WebSocket, Docker, Midtrans, Tailwind CSS
+
+---
+
+## License
+
+This project is part of the [BaoDev.studio](https://baodev.studio/) portfolio. Source code is available for review and learning purposes.
